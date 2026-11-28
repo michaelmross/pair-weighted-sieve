@@ -1,15 +1,8 @@
-# Reproducibility files
+# Pair-Weighted Sieve reproducibility files
 
 Michael M. Ross, *A Pair-Weighted Sieve and Four-Survivor Certificates Between P² and (P+2)²*.
 
-Extract into an empty directory with a standard tar reader. On Windows, macOS or Linux:
-
-    tar -xf pair_weighted_square_shells.tar
-
 Run the commands below in that directory. The programs require Node.js 18 or newer and use the standard library. The manuscript can be built with two passes of pdflatex.
-
-    pdflatex pair_weighted_square_shells.tex
-    pdflatex pair_weighted_square_shells.tex
 
 ## Sieve bounds
 
