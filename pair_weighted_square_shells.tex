@@ -1,0 +1,319 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A Pair-Weighted Sieve and Four-Survivor Certificates\\ Between \(P^2\) and \((P+2)^2\)}
+\author{Michael M. Ross}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every sufficiently large interval \(I=(P^2,(P+2)^2]\) contains at least \(1.21560A\) primes or semiprimes with least prime factor exceeding \(P^{4/15}\), where \(A=(4P+4)/\log(P^2)\). A positive weight on selected pairs of prime divisors improves a Richert lower bound while preserving the weighted semiprime count. A uniform upper bound on the excess of that count over its density benchmark by \(0.11555A\) would give a positive proportion of primes. At the original bilinear level \(9/7\), a dual certificate bounds the allowance for measurable additive tags by \(0.040786A\), while the pair weight gives more than \(0.07257A\). A separate finite covering argument forces four survivors for every admissible square-residue pattern at \(419\). At \(881\), fixing the actual residues through \(61\) suffices, and a fractional certificate proves this cutoff is sharp for the row-weight method. We report the weighted semiprime count on 191 twin-root intervals.
+\end{abstract}
+
+\section{A uniform almost-prime bound}
+\label{sec:main}
+For a positive integer \(P\), put
+\[
+ I=(P^2,B],\qquad B=(P+2)^2,\qquad L=4P+4,\qquad A=\frac{L}{2\log P}.
+\]
+For consecutive odd primes \(P<q\), the interval \(I\) lies in \((P^2,q^2]\). The upper square is composite and hence does not affect the prime count. Write \(\Pi(I)\) for that count, \(P^-(n)\) for the least prime factor of \(n\), and \(\Omega(n)\) for the number of prime factors counted with multiplicity. A semiprime has \(\Omega(n)=2\), so prime squares are included.
+
+The sieve of Iwaniec and Laborde locates almost primes in intervals shorter than the ones considered here \cite{IL}. We ask how far the count of rough semiprimes may exceed its density benchmark before a weighted lower bound ceases to force primes. We keep each semiprime's weight explicit. The numerical census and almost-all theorems of \cite{Ross} concern consecutive prime squares. The present analytic bound applies at every sufficiently large integer root.
+
+Fix \(a=4/15,\ b=9999/10000,\ z=P^a\), and say \(n\) is rough if \(P^-(n)>z\). Put \(\nu=\log B/\log P\) and \(u_r=\log r/\log P\) for a prime \(r\). Define
+\[
+ t_P(u)=\frac{(b-u)_+}{3b-\nu},\qquad
+ W_1(n)=\mathbf 1_{\rm rough}(n)
+ \left(1-\sum_{r\mid n} v_r(n)t_P(u_r)\right),\qquad
+ S_w(I)=\sum_{\substack{n\in I\\\Omega(n)=2}} W_1(n),
+\]
+where \(v_r(n)\) counts the multiplicity of \(r\). For sufficiently large \(P\), the denominator is positive. Set \(t(u)=(b-u)_+/(3b-2)\). In the prime-density model, a smaller factor \(r=P^u\) has harmonic measure \(du/u\), while the predicted number of larger prime cofactors is \(L/[r(2-u)\log P]\). The corresponding normalized semiprime benchmark is
+\[
+ \mu=\int_a^1(1-t(u))\,\frac{2\,du}{u(2-u)}
+     =1.1000483179\ldots .
+\]
+The theorem uses this explicit constant. It imposes no density assumption on an individual cofactor interval.
+
+\begin{theorem}\label{thm:main}
+For integer \(P\to\infty\),
+\[
+ \liminf_{P\to\infty}\frac{\Pi(I)+S_w(I)}{A}>1.2156065.
+\]
+In particular, every sufficiently large cell contains at least \(1.21560A\) primes or rough semiprimes. A uniform bound \(S_w(I)-\mu A\le 0.11555A\) would imply a positive proportion of primes in every sufficiently large cell.
+\end{theorem}
+
+The numerical slack in the last implication exceeds \(0.000008A\) for sufficiently large \(P\). The upper estimate for \(S_w(I)\) remains open. Section~\ref{sec:anchor} gives two finite conclusions by a different argument, in which the residue classes of the sieve primes are retained individually.
+
+\section{The pair weight}
+\label{sec:pair}
+A pair of distinct primes \(r<s\) dividing a rough integer earns a credit if \(a<u_r,u_s\le1/2\) and \(u_r+u_s\le77/100\). Let \(e(n)\) count these pairs and put
+\[
+ W_2(n)=W_1(n)+\frac4{21}\mathbf 1_{\rm rough}(n)e(n).
+\]
+Neither a prime nor a semiprime in \(I\) can earn a credit, since the product of the two eligible factors is at most \(P^{0.77}<P^2\). On a rough semiprime at most one factor, counted with multiplicity, can be less than \(P^b\), and \(0\le W_1(n)\le1\) for all sufficiently large \(P\).
+
+\begin{lemma}\label{lem:sign}
+For every sufficiently large \(P\), \(W_2(n)\le0\) whenever \(n\in I\) is rough and \(\Omega(n)\ge3\).
+\end{lemma}
+\begin{proof}
+The original penalty is at least one, since
+\(\sum_{r\mid n}v_r(n)(b-u_r)_+\ge 3b-\nu\).
+Regard the distinct factors with \(a<u_r\le1/2\) as vertices, with credited pairs as edges. Their number \(k\) is at most seven for large \(P\), since \(\nu<8a\). It suffices to consider graphs having at least one edge.
+
+If \(k=2\), the endpoint penalties on the edge total at least \((2b-0.77)/(3b-\nu)>1+4/21\).
+For \(k=3,4\), each vertex contributes at least \(1/2\). If an edge is absent, \(k/2-1\ge(4/21)(\binom{k}{2}-1)\). If every edge is present, summing the edge inequalities gives mean exponent at most \(0.385\). The total penalty then exceeds \(0.615k\), which covers \(1+(4/21)\binom{k}{2}\).
+
+For \(5\le k\le7\), the sum of the vertex exponents is at most \(\nu\). Their total penalty minus one is at least
+\[
+ \frac{(k-3)b}{3b-\nu}>k-3\ge\frac4{21}\binom{k}{2}.
+\]
+Here \(\nu>2>2b\), so there is strict slack even at \(k=7\).
+\end{proof}
+
+Consequently, for any \(0\le\phi\le\mathbf1_I\),
+\begin{equation}\label{eq:minor}
+ \Pi(I)+S_w(I)\ge\sum_n\phi(n)W_2(n).
+\end{equation}
+This pointwise inequality allows us to smooth the ends of subintervals before applying the bilinear sieve.
+
+\section{The bilinear lower bound}\label{sec:bilinear}
+\subsection{The admissible dyadic blocks}
+Write \(x\) for the upper endpoint of one tile, \(y=x^\theta\), and \(M,N\) for the dyadic lengths in the bilinear remainder. Iwaniec and Laborde assume \(5/14<\theta<1/2\). Their Lemma~4 \cite{IL} specializes the exponent pair to \((1/14,11/14)\). The calculation preceding equation (17) keeps the pair \((\kappa,\lambda)\) free. The following checks apply to the whole rectangle of dyadic lengths.
+
+Put \(Q=MN^2\) and let \(\varepsilon>0\) denote an internal power margin. The Poisson tail in (A1) costs \(O(MN/x)\). The condition \(MN\le yx^{1-\varepsilon}\) holds throughout our rectangle. The diagonal in (14) is \(O(M^2y^{-1}x^{3\varepsilon})\). We impose \(M<yx^{-6\varepsilon}\), which is (A2) and leaves a power saving relative to \(M\). The frequency cutoff \(H=MNx^\varepsilon/y\) then satisfies \(H\ll N\). Condition (A3), \(Q<x\), justifies the preliminary trigonometric estimate. At the largest limiting corner \(M=x^{1/2}\), \(N=x^{25/168}\), one has \(Q=x^{67/84}\).
+
+The crude off-diagonal bound on p.~46 is \(O((MN/y)^2(x/y)^{1/2}x^{3\varepsilon})\). Comparing this with \(M\) gives the sufficient condition (A4), \(Q\ll y^{5/2}x^{-1/2-4\varepsilon}\). At \(\theta=1/2\) the limiting exponent of this threshold is \(3/4\), below \(67/84\). For the remaining blocks use the exponent-pair estimate on p.~48. Up to powers \(x^{O(\varepsilon)}\), its principal term is
+\[
+ (x/y)^{1/2}(x/Q)^\kappa(Q/y)^\lambda .
+\]
+Requiring a power saving relative to \(M=Q/N^2\) gives (16) with exponent slack,
+\[
+ N^2\le (y^3/x)^{1/2}(Q/x)^\kappa(Q/y)^{1-\lambda}x^{-O(\varepsilon)}.
+\]
+The right side increases with \(Q\), since \(1+\kappa-\lambda>0\). Substituting the lower threshold for \(Q\) on the complement of (A4) gives the sufficient bound
+\[
+ N\le y^{\,3/2+5\kappa/4-3\lambda/4}
+       x^{\,\lambda/4-1/2-3\kappa/4-O(\varepsilon)}.                 \tag{*}
+\]
+Here and below an exponent loss \(O(\varepsilon)\) in a sufficient bound means that a sufficiently large fixed multiple may be reserved. This argument covers all smaller dyadic blocks, including those where \(M/N\) changes substantially.
+
+For completeness, the phase-transform parameter on a block \(k\asymp K\) is \(T\asymp Kx/N^2\). For \(K\gg1\) throughout the rectangle, \(T/M\gg x^{17/84}\) up to fixed constants. This supplies the margin needed in Lemma 3 for \(M\ge2\). When the dual range contains an integer, its indices satisfy \(\ell\asymp Kx/(M^2N^2)\). The \(k\)-derivative of the square-root phase thus has size \(\asymp x/Q\). Reducing the additional linear slope modulo one changes the first derivative by at most \(1/2\) and preserves every higher derivative. Bourgain's Theorem~6 \cite{Bourgain} applies on the resulting partial dyadic intervals. The \(O(K/M)\) transform error also covers an empty dual range. Since \(K\ll HN\), this is \(O(x^{O(\varepsilon)}N^2/y)\), with limiting exponent \(-17/84\). Blocks of bounded \(M\) have \(MN\ll yx^{-\varepsilon}\) and an empty nonzero Poisson range.
+
+\subsection{From shorter intervals to the square-root interval}
+
+At \(\theta=1/2\), the limiting exponent in (*) is \(1/4-(\kappa+\lambda)/8\). The corresponding limiting product exponent in powers of \(P\) is \(g=3/2-(\kappa+\lambda)/4\). The three exponent pairs considered below are \((1/14,11/14)\), \((1/6,2/3)\), and Bourgain's \((13/84+\sigma,55/84+\sigma)\) for every fixed \(\sigma>0\). Before this last loss, the short-variable exponent at fixed \(\theta\) is \(n_B(\theta)=(101\theta-38)/84\). The loss from adding \(\sigma\) to the pair coordinates is \((1-\theta)\sigma/2\).
+
+Fix a working product exponent \(g'<109/84\) sufficiently close to the limit, a smoothing margin \(\xi>0\), and a linear-sieve accuracy \(\eta>0\). Choose
+\[
+ \max\!\left\{5/14,\ b/2,\ (42g'+38)/185\right\}<\theta<1/2.
+\]
+Then \(2(\theta+n_B(\theta))>g'\). Choose \(\sigma,\varepsilon>0\) sufficiently small relative to both strict margins. In particular we may use a common long-variable cap \(M_j=x_j^{\theta-7\varepsilon}\) with \(2(\theta-7\varepsilon)>b\). Equation (*) permits a short cap \(N_j\) with \(M_jN_j=P^{g'}\), allowing constant factors in the dyadic endpoints. Make the analogous choices for either classical pair using (*). These are fixed choices before \(P\) varies.
+
+Starting at \(B\), take consecutive backward tiles \((x_j-y_j,x_j]\) with \(y_j=x_j^\theta\), stopping before the first tile that would cross \(P^2\). There are \(J\asymp P^{1-2\theta}\) complete tiles. Their bottom remnant has length \(O(P^{2\theta})=o(A)\). On each complete tile use the same rescaled smooth profile \(0\le\phi_j\le1\), of mass at least \((1-O(\xi))y_j\), with \(\|\phi_j^{(h)}\|_\infty\le C_{h,\xi}y_j^{-h}\). The global factor cutoffs and the finite sign weight stay fixed across the tiles. The pointwise nonnegative majorant of \(W_2\) allows both edge smoothing and omission of the remnant.
+
+With the exponent data fixed, Section~5 of \cite{IL} gives \(R_j\ll x_j^{\theta-\delta}\) per bilinear form for some \(\delta>0\). The power comes from the strict exponent margins above. The implied constant may depend on the fixed template and parameters. All \(x_j=P^2+O(P)\) obey the same bounds. Thus
+\[
+ \sum_{j\le J}|R_j|\ll P^{1-2\delta}=o(A).
+\]
+The estimate still holds as \(o(A)\) after the fixed powers of \(\log P\) from dyadic partitions and the fixed number of sieve forms at accuracy \(\eta\). The separate main-term error of the linear sieve is \(O(E(\eta,D))\) relative to the sieve main scale, with \(\lim_{\eta\downarrow0}\limsup_{D\to\infty}|E(\eta,D)|=0\). Its sum over label boxes carries bounded total harmonic mass. First let \(P\to\infty\) with all margins fixed. Then take the working level up to its limit and the smoothing, boundary-trimming and sieve-accuracy margins to zero. This gives the full mass \(L\) in the limiting sieve coefficient. 
+
+\subsection{The labelled cofactor sieve}
+
+For the one-body bound write
+\[
+ K_1=\frac{2e^{-\gamma}}{a}f(g/a)-\int_a^b t(u)D_a(u)\,\frac{du}{u},
+\]
+where \(f,F\) are the dimension-one lower and upper sieve functions, \(D_a(u)=2e^{-\gamma}F((g-u)/a)/a\) for \((g-u)/a\ge2\), and \(D_a(u)=4/(g-u)\) for the remaining range. Indeed the lower sieve on rough integers gives the first term by Mertens' product theorem. For a label \(r=P^u\), fold \(r\) into the long variable as below and apply the upper sieve at \(z\) to the cofactor. When \((g-u)/a<2\), sieving to the square root of the available level gives \(4/(g-u)\). Summation against \(t(u)\,du/u\) gives the second term. The finite tag \(t_P\) differs from \(t\) by \(O(1/(P\log P))\) uniformly. This calculation counts each tagged divisor once. To account for \(v_r(n)>1\), the number of incidences \(r^2\mid n,\ P^a<r<P^b,\ n\in I\) is \(O(|I|P^{-a}+P^b)=o(A)\) by the elementary interval bound for each square divisor summed over \(r\). The multiplicity of any factor on rough rows is bounded in terms of \(a\), so the same error bounds the extra weighted incidences.
+
+For a pair box \((R,2R]\times(S,2S]\), keep only \(r<s\) in the specified factor ranges and set \(M_{\rm box}=M_j/(4RS)\) for the entire box. Apply Iwaniec's lower linear sieve \cite{Iwaniec} to the nonnegative sequence of cofactors \(k\) with weights \(\sum_{r<s}\phi_j(rsk)\) over this box. A divisor \(d\) made up of sieve primes has main contribution \((\int\phi_j)\sum_{r<s}(rsd)^{-1}\). Its remainder is the sum of the original interval remainders at moduli \(rsd\). Apply the bilinear decomposition to this sequence before taking any absolute value. For each sieve form the coefficients \(\alpha(d_1)\), \(\beta(d_2)\) depend on the common parameters \(M_{\rm box},N_j,\eta\) and satisfy \(|\alpha|,|\beta|\le1\). In the folded coefficient
+\[
+ A_m=\sum_{\substack{rsd_1=m\\r<s\ {\rm in\ the\ box}}}\alpha(d_1)
+\]
+every prime divisor of \(d_1\) is at most \(z=P^a\), and both \(r,s\) exceed \(z\). Hence \(m\) determines the unordered pair, \(r<s\) determines its order, and \(d_1=m/(rs)\) is fixed. In particular \(|A_m|\le1\), including when the label ranges overlap. The dyadic restrictions on \(m\le M_j\) and \(d_2\le N_j\) give the precise class of remainders estimated above. We use the sieve product over primes \(\le z\) for the strict roughness convention (equivalently displace the sieve cutoff infinitesimally when \(z\) is prime).
+
+The pair credit is positive. For fixed \(\rho>0\) keep only boxes with \(4RS\le P^{g'-2a-\rho}\). This ensures that the cofactor sieve level \(M_{\rm box}N_j\) exceeds \(P^{2a+\rho}\), so the lower sieve applies at \(z\). At the largest limiting level \(g-2a=107/140<77/100\). Every retained pair satisfies the original edge condition and \(M_{\rm box}\gg P^{0.23}\) for sufficiently large \(P\). A dyadic box has exponent width \(O(1/\log P)\). After the large-\(P\) limit, \(g'\uparrow g\) and \(\rho\downarrow0\) recover the entire positive triangle. The discarded diagonal \(r=s\) has total harmonic mass \(o(1)\). The harmonic mass of all boxes is bounded because \(\sum_{P^a<r\le P^{1/2}}1/r=O_a(1)\).
+
+Throughout the useful part of the pair region, \(2<(g-u-v)/a<3\). The lower sieve there is explicit, and it vanishes below the lower endpoint. Put
+\[
+ h_g(w)=\begin{cases}
+ \displaystyle\frac{4}{g-w}\log\!\left(\frac{g-w}{a}-1\right),& w<g-2a,\\[4pt]
+ 0,&w\ge g-2a .
+ \end{cases}
+\]
+The normalized pair contribution is
+\[
+ \Gamma_g=\frac{2}{21}\int_a^{1/2}\int_a^{1/2}h_g(u+v)\,\frac{du\,dv}{uv}.
+\]
+The factor \(2/21\) combines the weight per pair with the unordered-pair factor \(1/2\). For all three levels \(g-2a<0.77\), so the integral respects the edge constraint everywhere it has positive mass. Trimming to boxes strictly inside the positive triangle and then refining the mesh justifies the boundary. The resulting lower bound is \(\Pi(I)+S_w(I)\ge(K_1+\Gamma_g-o(1))A\).
+
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The three choices of limiting level give the following coefficients. The final two columns round down certified lower bounds.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Level \(g\) & \(K_1-\mu\) (approx.) & \(\Gamma_g\) (lower) & \(K_1+\Gamma_g-\mu\) (lower)\\
+\midrule
+\(9/7\)    & 0.04042165 & 0.03215497 & 0.07257660\\
+\(31/24\)  & 0.06005737 & 0.03426667 & 0.09432403\\
+\(109/84\) & 0.07911437 & 0.03644390 & 0.11555826\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the last level the verifier gives \(K_1\ge1.179162678\) and \(\Gamma_g\ge0.036443905\). Thus the limiting lower coefficient is at least \(1.215606583\). Each prime and rough semiprime contributes at most one to \(\Pi+S_w\). Subtracting a putative upper bound on \(S_w\) yields the prime criterion.
+\end{proof}
+
+\subsection{How much can an additive tag gain?}
+Fix \(g=9/7\) and allow the roughness exponent \(x_0\) to vary in \((0,1)\). For this comparison, an admissible one-prime tag is a measurable \(t:[x_0,\infty)\to[0,1]\) that vanishes on \([b_0,\infty)\) for some \(b_0\le1\) and satisfies
+\[
+ t(u_1)+t(u_2)+t(u_3)\ge1
+ \quad (u_i\ge x_0,\ u_1+u_2+u_3=2).
+\]
+The exponents may repeat. This is the limiting triple constraint for the additive weight. The cost of a measurable tag below is a variational comparison. Its use as an upper ceiling requires no assertion about evaluating a rough measurable function at individual primes.
+
+Write \(D_{x_0}\) for the preceding single-label coefficient with \(a=x_0\). Subtracting the semiprime density benchmark from the additive sieve lower coefficient gives
+\[
+ \begin{split}
+ Q_{x_0}(t)&=\frac{2e^{-\gamma}}{x_0}f(g/x_0)
+     -\log\frac{2-x_0}{x_0}-\int_{x_0}^1 c_{x_0}(u)t(u)\,du,\\
+ c_{x_0}(u)&=\frac{D_{x_0}(u)-2/(2-u)}{u}.
+ \end{split}
+\]
+\begin{proposition}\label{prop:additive}
+For every admissible \(x_0,t\), \(Q_{x_0}(t)\le0.040785656\). The affine tag at \(x_0=0.26615,\ b_0=0.9999\) gives at least \(0.04043611207\).
+\end{proposition}
+\begin{proof}
+Integrate the triple constraint against a positive measure of mass \(m\) on triples with sum 2. If the sum of its three coordinate marginals below 1 is dominated by \(c_{x_0}(u)\,du\), then \(\int c_{x_0}t\ge m\). An atom at 1 contributes zero.
+
+The certificates in Appendix~\ref{app:reproduce} build these measures on triangular sections of rational boxes and their reflections, together with complementary pairs having third coordinate 1. The summed marginal density is affine on each cell. Interval arithmetic constructs an affine minorant of the cost density, so the two endpoint tests in each cell certify its whole length. Integer comparisons verify the proposed masses.
+
+At \(x_0\ge g/2\) the lower sieve base vanishes and the allowance is nonpositive. The exterior certificate gives an upper bound of \(0.038248371\) outside \([23/93,25/89]\). On that interval 80 rational endpoint packings cover 79 strips. Extending a tag by 1 to the left endpoint, or restricting it to the right endpoint, preserves the triple condition. The verifier integrates one-sided derivative bounds for the resulting cost on each strip and takes the smaller upper bound. The largest certified upper bound is \(0.040785656\). Direct interval evaluation gives the stated affine lower bound.
+\end{proof}
+At the same level \(9/7\), the pair credit yields more than \(0.07257A\) of allowable excess. The comparison therefore distinguishes the gain due to pairs from the gain due to increasing the bilinear level.
+
+\section{Four survivors from square residues}
+\label{sec:anchor}
+Let \(p\) be an odd prime and \(H=4p+3\). An anchor \(N\) is admissible if \(N\equiv0\pmod p\) and \(N\bmod r\) is a nonzero square for each prime \(r<p\). For \(1\le j\le H\), call \(j\) a survivor when no prime \(r\le p\) divides \(N+j\). These residue choices are independently realizable by the Chinese remainder theorem, including by a square \(N=(kp)^2\). At the actual anchor \(N=p^2\), when \(p+2\) is prime, each survivor is prime: a composite with all factors at least \(p+2\) is at least \((p+2)^2\). Here the \(H\) offsets are strictly interior to the two squares.
+
+\begin{proposition}\label{prop:shell}
+At \(p=419\) every admissible anchor has at least four survivors. At \(p=881\) the same conclusion holds for every admissible continuation of the actual \(881^2\) residues at primes through 61. Among initial segments of those actual residues, 61 is the first last prime for which the row-weight bound below can certify four.
+\end{proposition}
+
+\begin{proof}
+Let \(J\) consist of the offsets left after fixing some small-prime phases. For each remaining prime \(r\), let \(C_{r,c}\) consist of \(j\in J\) with \(j+c\equiv0\pmod r\). The choices of \(c\) are the nonzero squares for \(r<p\) and the single residue \(0\) for \(r=p\). For \(0\le w_j\le1\), every continuation has at least
+\[
+ F(w)=\sum_{j\in J}w_j-\sum_r\max_c\sum_{j\in C_{r,c}}w_j
+\]
+survivors. Indeed, the total covered weight is bounded above by the sum of the individual prime maxima, and each uncovered position has weight at most one.
+
+For \(p=419\) there are \(1{,}679\) offsets. The primes through 17 give \(1{,}440\) branches. Of these, 276 admit direct witnesses. Splitting the rest at 19 gives \(10{,}476\) children, of which 112 require the \(1{,}232\) final branches at 23. In every terminal branch, integer weights between 0 and 256 leave uncovered weight at least 769. Three offsets can carry at most 768.
+
+We revisit the \(881\) shell of \cite{Ross}, which contains 262 primes, to ask how many of its actual phases suffice to force four survivors. With phases through 61 fixed, 462 of the \(3{,}527\) offsets remain. The integer certificate gives uncovered weight \(873>3\cdot256\) for arbitrary choices at the remaining primes.
+
+Through 59, there are 468 live offsets. For each remaining prime the verifier supplies probabilities \(x_{r,c}\) of denominator \(1326\), summing to one over its allowed phases. Put \(q_j=\sum_{r,c:j\in C_{r,c}}x_{r,c}\). For all row weights,
+\[
+ F(w)\le\sum_{j\in J}w_j(1-q_j)
+      \le\sum_{j\in J}(1-q_j)_+=3976/1326<3 .
+\]
+The first inequality bounds each prime's maximum below by its weighted average. Fixing an additional phase can only increase the best certified bound: restrict the old row weights to the surviving offsets, and remove the maximum for that prime. This proves the first-cutoff assertion.
+\end{proof}
+The obstruction at 59 is fractional. Whether a single integral choice of the freely varying phases at \(881\) can leave only three survivors is open.
+
+\section{The weighted semiprime count on 191 cells}
+\label{sec:data}
+We took every lower twin root \(P\) in each of three root bands. The census uses the right-closed cell and the finite \(t_P\) of Section~\ref{sec:main}. It counts prime factors with multiplicity and agrees with the archived prime counts and terminal semiprime counts (smaller factor \(>P^{0.90}\)) at all 191 roots. The upper endpoint \((P+2)^2\) contributes exactly one to \(S_w\) on these cells.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Root band & Roots & Minimum & Mean & Maximum & Peak \(P\)\\
+\midrule
+\([10{,}000,15{,}000)\) & 67 & 1.020687 & 1.050159 & 1.080302 & 14,009\\
+\([100{,}000,110{,}000)\) & 96 & 1.057213 & 1.066951 & 1.077058 & 101,111\\
+\([3{,}995{,}000,4{,}000{,}000)\) & 28 & 1.087953 & 1.089735 & 1.091332 & 3,996,791\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All table entries for the statistic are \(S_w(I)/A\). Its largest value, \(1.09133206\), is \(0.00871626\) below \(\mu\). To examine the increase in the band means, keep the actual smaller primes and substitute \(L/[r\log(P^2/r)]\) for the cofactor prime count. This gives the finite model
+\[
+ B_{\rm disc}(P)=
+  \sum_{P^a<r\le P}\frac{2(1-t_P(u_r))}{r(2-u_r)},\qquad r\text{ prime}.
+\]
+Its means, \(1.051751,\ 1.067548,\ 1.089578\), reproduce most of the observed change. The calculation compares two statistics on these particular cells. A uniform upper estimate for the sharp counts would require arithmetic control at the individual endpoints.
+
+\appendix
+\section{A signed Buchstab sum under Gaussian smoothing}
+\label{app:perron}
+An earlier experiment used \(X=P^2\), \(z=P^{1/4}\), \(y=P^{0.98}\), \(C=P^{0.90}\) and \(t_p=(1-\log p/\log y)/(3-\log B/\log y)\). It measured a signed sum over rough integers. The main-text audit measures \(S_w\) with \(a=4/15,\ b=0.9999\).
+
+Let \(\lambda(n)=(-1)^{\Omega(n)}\) and \(D_w(J)=\sum_{m\in J,\,P^-(m)>w}\lambda(m)\). In \(D_{p^-}\) the least prime factor may equal \(p\), and \(I/d=\{m:dm\in I\}\). All sums over \(p\) below run over \(z<p\le C\). Partitioning by least prime divisor gives
+\[
+ T=\sum_p t_pD_z(I/p),\qquad
+ S=-\sum_p D_{p^-}(I/p)=D_z(I)-D_C(I).
+\]
+Expanding the valuation on each tagged prime gives the exact identity
+\[
+ \begin{split}
+ R&=\sum_p t_p\sum_{j\ge2}(-1)^{j+1}D_z(I/p^j),\\
+ Z_c&=\sum_{\substack{n\in I\\P^-(n)>z}}\lambda(n)
+       \left(1-\sum_p t_pv_p(n)\right)=D_C(I)+T+S+R .
+ \end{split}
+\]
+Each rough integer with a tagged factor contributes to both \(T\) and \(S\). Relative to the common sign \(\lambda(n)\), its coefficients are \(-\sum_{p\mid n,\,z<p\le C}t_p\) and \(1\). Replacing \(\lambda(n)\) by an independent symmetric sign for each integer and reusing it at every occurrence gives a correlation of \(-0.8490\) from the expected covariance matrix across the middle band. The observed sharp correlation there is \(-0.8911\).
+
+Put \(\tau=X/L\), \(h=(8\tau)^{-1}\), and let \(\Phi\) be the standard normal distribution function. Replace the interval indicator in each coefficient sum by
+\[
+ \Phi\!\left(\frac{\log((B+1/2)/n)}{h}\right)
+ -\Phi\!\left(\frac{\log((X+1/2)/n)}{h}\right).
+\]
+This Gaussian smoothing in \(\log n\) has spatial edge width about \(L/8\) and preserves the half-open convention in the zero-width limit. All comparisons use root-specific normalization by \(A\). The last column is the ratio of the smoothed sample variance to the sharp sample variance.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Band (roots) & Sharp \(\mathrm{Corr}(T/A,S/A)\) & At \(8\tau\) & Variance of \(Z_c/A\) retained\\
+\midrule
+Lower (67) & \(-0.8752\) & \(-0.8784\) & \(91.21\%\)\\
+Middle (96) & \(-0.8911\) & \(-0.8833\) & \(96.03\%\)\\
+Upper (28) & \(-0.8787\) & \(-0.8935\) & \(85.06\%\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the middle band, smoothing retains \(88.29\%\) of the sharp covariance of \((T/A,S/A)\) and \(94.71\%\) of that of \((D_C/A,(T+S)/A)\). These ratios describe the effect of smoothing on the sample. The length exponent of the smoothed cell is still \(1/2\).
+
+\section{Numerical and combinatorial verification}
+\label{app:reproduce}
+For the sieve constants, the supplement implements outward-rounded integer arithmetic. It bounds the additive integral by piecewise-linear interpolation with curvature error bounds. It encloses the pair integral between lower and upper rectangle sums on a \(512\) by \(512\) grid. The kernel is monotone on its positive range since \(\log(s-1)/s\) increases for \(2\le s\le3\). The harmonic mass of a cell is enclosed by evaluating the logarithm of its endpoint ratio. At \(109/84\), the resulting enclosures include
+\[
+\begin{split}
+ 0.079114360&\le K_1-\mu\le0.079114381,\\
+ 0.036443905&\le \Gamma_g\le0.036783037 .
+\end{split}
+\]
+
+For Proposition~\ref{prop:additive}, the refinement program replays the interior witness and can call the exterior verifier. The shell program reconstructs all branches at 419 and checks the rational witnesses at 881. Integer comparisons certify each weighted-cover inequality, including the cases where the weights were originally found numerically. The following Node.js commands assume that the verification files are in the same directory.
+\begin{verbatim}
+node richert_nonconvex_refinement.cjs --global
+node square_anchor_four.cjs 419 2
+node square_anchor_four.cjs --lp881
+\end{verbatim}
+The per-root audit data record the endpoints and weight conventions. Opening the upper endpoint on a twin-root cell subtracts \(1/A\) from its tabulated \(S_w/A\). The companion includes the numerical inputs and instructions for reconstructing the tables.
+
+\section*{Acknowledgments}
+The author used ChatGPT (OpenAI) in developing and checking the arguments, computations, and exposition. Claude (Anthropic) and Gemini (Google) assisted with critical review.
+
+\begin{thebibliography}{9}
+\bibitem{Bourgain} J. Bourgain, Decoupling, exponential sums and the Riemann zeta function, \emph{J. Amer. Math. Soc.} \textbf{30} (2017), 205--224. \href{https://doi.org/10.1090/jams/860}{doi:10.1090/jams/860}.
+\bibitem{Iwaniec} H. Iwaniec, A new form of the error term in the linear sieve, \emph{Acta Arith.} \textbf{37} (1980), 307--320. \href{https://doi.org/10.4064/aa-37-1-307-320}{doi:10.4064/aa-37-1-307-320}.
+\bibitem{IL} H. Iwaniec and M. Laborde, \(P_2\) in short intervals, \emph{Ann. Inst. Fourier (Grenoble)} \textbf{31}, no.~4 (1981), 37--56. \href{https://doi.org/10.5802/aif.848}{doi:10.5802/aif.848}.
+\bibitem{Ross} M.~M. Ross, \emph{An Algorithmic Account of Prime Populations Between Prime Squares}, Zenodo preprint (2026). \href{https://doi.org/10.5281/zenodo.24590276}{doi:10.5281/zenodo.24590276}.
+\end{thebibliography}
+\end{document}
