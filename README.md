@@ -17,9 +17,9 @@ The arguments `4 3` select the limiting sieve level $g=4/3$. The program enclose
 
 For $I=(P^2,(P+2)^2]$, set $A=(4P+4)/(2\log P)$. The paper proves
 
-$$
-\Pi(I)+S_w(I)\ge (C_*-o(1))A,\qquad C_*=K_1+\Gamma\approx 1.33137186.
-$$
+```math
+\Pi(I)+S_w(I)\ge (C_{\ast}-o(1))A,\qquad C_{\ast}=K_1+\Gamma\approx 1.33137186.
+```
 
 Here $\Pi(I)$ counts primes. The sum $S_w(I)$ counts semiprimes in the interval whose two prime factors exceed $P^{4/15}$, giving each the paper’s Richert weight with $b=0.9999$. The pair credit increases the lower bound while keeping those semiprime weights fixed. The benchmark is $\mu\approx1.10004832$, so $C_*-\mu\approx0.23132354$. If $S_w(I)/A\le C_*-\eta$ uniformly for a fixed $\eta>0$, then $\Pi(I)\ge(\eta-o(1))A$.
 
