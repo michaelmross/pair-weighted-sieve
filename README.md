@@ -2,7 +2,7 @@
 
 This repository contains the reproducibility files for two papers by Michael M. Ross.
 
-- *A Pair-Weighted Lower Bound for Primes and Rough Semiprimes Between P² and (P+2)²*
+- *A Pair-Credit Sieve Bound for Primes and Rough Semiprimes Between P² and (P+2)²*
 - *Survivors of Square-Residue Coverings at p=419 and p=881*
 
 Run the commands from the repository root with Node.js 18 or newer. The scripts use the Node.js standard library and require no package installation.
