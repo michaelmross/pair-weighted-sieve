@@ -76,3 +76,7 @@ These scripts reproduce the earlier sharp-versus-Gaussian comparison with $a=1/4
 ## Checksums
 
 `SHA256SUMS` records the earlier release, including its README and `pair_weighted_square_shells.tex`. The current checkout contains the revised verifiers and omits that earlier manuscript. To check an archived data file against its entry, run `sha256sum richert_semiprime_three_bands_191.csv` on Unix-like systems or `Get-FileHash richert_semiprime_three_bands_191.csv -Algorithm SHA256` in PowerShell.
+
+## Citation and license
+
+Code: MIT. Note and data: CC-BY 4.0.
