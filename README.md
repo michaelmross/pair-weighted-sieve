@@ -1,46 +1,78 @@
-# Pair-Weighted Sieve reproducibility files
+# Pair-weighted sieve and square-residue certificates
 
-Michael M. Ross, *A Pair-Weighted Sieve and Four-Survivor Certificates Between P² and (P+2)²* and *Survivors of Square-Residue Coverings at p=419 and p=881*.
+This repository contains the reproducibility files for two papers by Michael M. Ross.
 
-Run the commands below in that directory. The programs require Node.js 18 or newer and use the standard library. The manuscript can be built with two passes of pdflatex.
+- *A Pair-Weighted Lower Bound for Primes and Rough Semiprimes Between P² and (P+2)²*
+- *Survivors of Square-Residue Coverings at p=419 and p=881*
 
-## Sieve bounds
+Run the commands from the repository root with Node.js 18 or newer. The scripts use the Node.js standard library and require no package installation.
 
-    node pair_credit_constants.cjs
-    node sharp_shell_checkpoint.cjs
-    node richert_nonconvex_refinement.cjs --global
+## Reproduce the sieve bound
 
-The first command encloses the one-body margin and positive pair credit. At the Bourgain level its lower endpoints add to 0.115558265. The second evaluates the roughness optimization for convex tags at b=0.9999. The last verifies the 79 interior roughness strips and calls the 58-strip exterior certificate. Together these give a global upper bound of 0.040785656 for admissible measurable additive tags at the original level 9/7.
+```sh
+node pair_weight_constants_certified.cjs 4 3
+```
 
-## Four-survivor certificates
+The arguments `4 3` select the limiting sieve level $g=4/3$. The program encloses the one-body coefficient $K_1$, the pair credit $\Gamma$, and the semiprime benchmark $\mu$. Run it without arguments for the comparison across sieve levels.
 
-    node square_anchor_four.cjs 419 2
-    node square_anchor_four.cjs --lp881
+For $I=(P^2,(P+2)^2]$, set $A=(4P+4)/(2\log P)$. The paper proves
 
-The 419 command checks 1,440 initial branches and their necessary subdivisions at 19 and 23; allow several minutes. Every leaf has at least four survivors. The 881 command independently checks the explicit rational cover after fixing successive actual phases through 59, and the integer lower certificate after fixing 61. The deficit is 3976/1326 at 59. The lower bound is 873/256 at 61. The unrestricted four-survivor question at 881 remains open.
+$$
+\Pi(I)+S_w(I)\ge (C_*-o(1))A,\qquad C_*=K_1+\Gamma\approx 1.33137186.
+$$
 
-## Semiprime audit
+Here $\Pi(I)$ counts primes. The sum $S_w(I)$ counts semiprimes in the interval whose two prime factors exceed $P^{4/15}$, giving each the paper’s Richert weight with $b=0.9999$. The pair credit increases the lower bound while keeping those semiprime weights fixed. The benchmark is $\mu\approx1.10004832$, so $C_*-\mu\approx0.23132354$. If $S_w(I)/A\le C_*-\eta$ uniformly for a fixed $\eta>0$, then $\Pi(I)\ge(\eta-o(1))A$.
 
-    node three_band_tables.cjs
-    node three_band_semiprime_audit.cjs --check
+### Additive weights at level 9/7
 
-The first command reconstructs the three-band tables from the two CSV files and cross-checks all 191 prime and terminal-semiprime counts. The second enumerates the twin roots and recomputes every main-text row. To generate a new CSV, redirect the second program's standard output without the --check option.
+```sh
+node sharp_shell_checkpoint.cjs
+node richert_nonconvex_refinement.cjs --global
+```
 
-The main-text data use the right-closed interval (P²,(P+2)²] with a=4/15 and b=0.9999. The open interval loses the upper twin-prime square, with weight one. The smaller prime in the finite comparison model is enumerated exactly. The prime-cofactor count is replaced by L/[r log(P²/r)].
+The first command evaluates the roughness cutoff for convex tags. The second checks 79 interior strips and calls the 58-strip exterior certificate. Together they give an upper bound of $0.040785656$ for the margin attainable by admissible measurable additive tags at $g=9/7$. At that same level the pair-weighted margin is about $0.072736$. The earlier `pair_credit_constants.cjs` verifier is also available for comparison.
 
-## Smoothing appendix
+## Verify the square-residue certificates
 
-    node perron_section6.cjs --self-test
-    node perron_section6.cjs --root 104309 --scales 8 --out-dir pilot
-    node three_band_tables.cjs
-    node perron_row_sign_null.cjs
+Each certificate counts offsets that remain uncovered when one admissible residue class is chosen for each sieving prime. At $p=881$, a *fixed prefix through* $q$ means that the residues for primes up to and including $q$ agree with those of $881^2$. The other admissible classes may vary.
 
-These calculations use a=1/4, b=0.98 and c=0.90. The archived per-root results provide both sharp and Gaussian-smoothed components. The Gaussian program can also compute ten widths across the 96 middle-band roots with --cohort. Its output files are replaced in the selected output directory. The row-sign program calculates the correlation from the expected covariance matrix analytically; the middle-band value is −0.84904135.
+| Command | What it certifies |
+| --- | --- |
+| `node square_anchor_four.cjs 419 2` | At $p=419$, every admissible choice leaves at least **four** offsets uncovered. The verifier checks 1,440 initial branches and subdivides at 19 and 23 as needed. Allow several minutes. |
+| `node square_anchor_four.cjs --lp881` | At $p=881$, the unbranched row-weight method cannot certify four survivors through 59 ($3976/1326<3$). The same verifier certifies four through 61 ($873/256>3$). |
+| `node square_anchor_881_through_59.cjs` | With the actual prefix through **59**, checking all 30 admissible choices at 61 proves at least **four** survivors. The smallest certified bound is $790872/262143>3$. |
+| `node verify_881_through_61.cjs` | With the actual prefix through **61**, the stronger certificate gives $1565/256>6$, hence at least **seven** survivors. |
 
-## Contents and integrity
+The actual open shells contain 151 primes at $p=419$ and 262 at $p=881$. The four-survivor question with all admissible phases free at $p=881$ remains open.
 
-All numerical work uses unsuffixed input files next to the programs. The CSVs retain their numerical fields and order; decimal formatting and line endings have been standardized. The scripts for the main-text semiprime check and expected random-sign covariance operate independently of the stored per-root figures. SHA256SUMS contains hashes of all other members. For example, in Unix-like environments:
+## Reproduce the semiprime audit
 
-    sha256sum -c SHA256SUMS
+```sh
+node audit_cohort.cjs
+node three_band_tables.cjs
+node three_band_semiprime_audit.cjs --check
+```
 
-PowerShell users can inspect an individual digest with Get-FileHash.
+`audit_cohort.cjs` reads `semiprime_191_numeric_copy.csv` and checks the open- and closed-endpoint values. `three_band_tables.cjs` compares the prime and terminal-semiprime counts in `richert_semiprime_three_bands_191.csv` and `perron_8tau_three_bands_191.csv`. To enumerate the roots and recompute the semiprime rows, use `three_band_semiprime_audit.cjs --check`. Omit `--check` and redirect standard output to a new CSV to save a fresh computation.
+
+| Lower twin-prime root $P$ | Roots | Mean $S_w/A$ | Maximum $S_w/A$ |
+| --- | ---: | ---: | ---: |
+| $10{,}000\le P<15{,}000$ | 67 | 1.050159 | 1.080302 |
+| $100{,}000\le P<110{,}000$ | 96 | 1.066951 | 1.077058 |
+| $3{,}995{,}000\le P<4{,}000{,}000$ | 28 | 1.089735 | 1.091332 |
+
+The table uses the right-closed interval in the theorem. For twin-prime roots, opening the upper endpoint removes $(P+2)^2$, a semiprime of weight one, so $S_w/A$ falls by exactly $1/A$. The largest observation in these 191 cells occurs at $P=3{,}996{,}791$. The finite comparison model enumerates the smaller prime $r$ exactly and estimates the prime-cofactor count by $(4P+4)/(r\log(P^2/r))$.
+
+## Archived Perron smoothing experiment
+
+```sh
+node perron_section6.cjs --self-test
+node perron_section6.cjs --root 104309 --scales 8 --out-dir pilot
+node perron_row_sign_null.cjs
+```
+
+These scripts reproduce the earlier sharp-versus-Gaussian comparison with $a=1/4$, $b=0.98$, and $c=0.90$. The pilot runs one root at $8\tau$. Use `--cohort` for the 96 middle-band roots and choose a fresh output directory to preserve previous results. The row-sign calculation gives a middle-band reference correlation of $-0.84904135$.
+
+## Checksums
+
+`SHA256SUMS` records the earlier release, including its README and `pair_weighted_square_shells.tex`. The current checkout contains the revised verifiers and omits that earlier manuscript. To check an archived data file against its entry, run `sha256sum richert_semiprime_three_bands_191.csv` on Unix-like systems or `Get-FileHash richert_semiprime_three_bands_191.csv -Algorithm SHA256` in PowerShell.
