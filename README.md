@@ -1,6 +1,6 @@
 # Pair-Weighted Sieve reproducibility files
 
-Michael M. Ross, *A Pair-Weighted Sieve and Four-Survivor Certificates Between P² and (P+2)²* and *Survivors of Square-Residue Coverings at 419 and 881*.
+Michael M. Ross, *A Pair-Weighted Sieve and Four-Survivor Certificates Between P² and (P+2)²* and *Survivors of Square-Residue Coverings at p=419 and p=881*.
 
 Run the commands below in that directory. The programs require Node.js 18 or newer and use the standard library. The manuscript can be built with two passes of pdflatex.
 
