@@ -2,8 +2,8 @@
 
 This repository contains the reproducibility files for two papers by Michael M. Ross.
 
-- *A Pair-Credit Sieve Bound for Primes and Rough Semiprimes Between P² and (P+2)²*
-- *Survivors of Square-Residue Coverings at p=419 and p=881*
+- [*A Pair-Credit Sieve Bound for Primes and Rough Semiprimes Between P² and (P+2)²*](https://doi.org/10.5281/zenodo.24657316)
+- [*Survivors of Square-Residue Coverings at p=419 and p=881*](https://doi.org/10.5281/zenodo.24657380)
 
 Run the commands from the repository root with Node.js 18 or newer. The scripts use the Node.js standard library and require no package installation.
 
