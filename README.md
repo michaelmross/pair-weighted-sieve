@@ -1,6 +1,6 @@
 # Pair-weighted sieve and square-residue certificates
 
-This repository contains the reproducibility files for two papers by Michael M. Ross.
+This repository contains the reproducibility files for two papers by Michael M. Ross (2026).
 
 - [*A Pair-Credit Sieve Bound for Primes and Rough Semiprimes Between P² and (P+2)²*](https://doi.org/10.5281/zenodo.24657316)
 - [*Survivors of Square-Residue Coverings at p=419 and p=881*](https://doi.org/10.5281/zenodo.24657380)
